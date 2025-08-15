@@ -1,0 +1,376 @@
+/* Mobile Responsive Styles for Leo Club Management */
+
+/* Hide all main app content until user logs in */
+#appContent {
+    display: none;
+}
+
+/* Default styles (for desktop and larger screens) */
+
+/* Mobile-first responsive design */
+@media (max-width: 768px) {
+    /* Form container improvements */
+    .form-container {
+        padding: 1rem;
+        width: 100%;
+    }
+    
+    .form-group {
+        margin-bottom: 1rem;
+    }
+    
+    .form-input {
+        width: 100%;
+        padding: 0.75rem;
+        font-size: 16px;
+    }
+    
+    .form-button {
+        width: 100%;
+        padding: 0.75rem;
+        font-size: 16px;
+    }
+
+    /* Other mobile-specific adjustments */
+    .gradient-bg {
+        padding: 1rem;
+    }
+    
+    .gradient-bg .container {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+    }
+    
+    .gradient-bg .flex.space-x-4 {
+        flex-direction: column;
+        width: 100%;
+        gap: 0.5rem;
+    }
+    
+    .gradient-bg button {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    /* Super admin controls */
+    #superAdminControls {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    
+    #superAdminControls button {
+        width: 100%;
+    }
+    
+    /* Stats cards */
+    .grid.grid-cols-1.md\:grid-cols-3 {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+    
+    /* Search and filter section */
+    .flex-col.md\:flex-row {
+        flex-direction: column;
+    }
+    
+    .relative.w-full.md\:w-96 {
+        width: 100%;
+    }
+    
+    .flex.space-x-2 {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    
+    .flex.space-x-2 > * {
+        width: 100%;
+    }
+    
+    /* Table improvements */
+    .overflow-x-auto {
+        margin: 0 -1rem;
+        border-radius: 0;
+    }
+    
+    /* Modal improvements */
+    .fixed.inset-0 > div {
+        width: 95%;
+        max-width: 95%;
+        margin: 1rem;
+        max-height: 90vh;
+        overflow-y: auto;
+    }
+    
+    /* Form improvements */
+    input, select, button {
+        font-size: 16px; /* Prevents zoom on iOS */
+    }
+    
+    /* Touch-friendly buttons */
+    button {
+        min-height: 44px;
+        padding: 0.75rem 1rem;
+    }
+}
+
+/* Tablet adjustments */
+@media (min-width: 769px) and (max-width: 1024px) {
+    .grid.grid-cols-1.md\:grid-cols-3 {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .gradient-bg .container {
+        flex-direction: row;
+        align-items: center;
+    }
+}
+
+/* Small mobile devices */
+@media (max-width: 480px) {
+    body {
+        font-size: 14px;
+    }
+    
+    .text-2xl {
+        font-size: 1.5rem;
+    }
+    
+    .text-3xl {
+        font-size: 1.75rem;
+    }
+    
+    .p-6 {
+        padding: 1rem;
+    }
+    
+    .p-8 {
+        padding: 1.5rem;
+    }
+}
+
+/* Improve table scrolling on mobile */
+@media (max-width: 768px) {
+    .overflow-x-auto {
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: thin;
+    }
+    
+    table {
+        font-size: 0.875rem;
+    }
+    
+    th, td {
+        padding: 0.5rem;
+    }
+}
+
+/* Better modal experience */
+.modal-backdrop {
+    background-color: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(2px);
+}
+
+/* Loading states */
+.loading-spinner {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    border-top-color: #fff;
+    animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Improved card shadows for mobile */
+@media (max-width: 768px) {
+    .card-shadow {
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    }
+}
+
+/* Better button hover states for touch */
+@media (hover: none) {
+    button:hover {
+        opacity: 1;
+    }
+    
+    button:active {
+        opacity: 0.8;
+    }
+}
+
+/* Improve form focus states */
+input:focus, select:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+/* Better spacing for mobile */
+@media (max-width: 768px) {
+    .container {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+    
+    .py-4 {
+        padding-top: 1rem;
+        padding-bottom: 1rem;
+    }
+    
+    .mb-8 {
+        margin-bottom: 1.5rem;
+    }
+}
+
+/* Mobile menu specific styles */
+.mobile-menu {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+    backdrop-filter: blur(2px);
+}
+
+.mobile-menu.show {
+    display: block;
+}
+
+.mobile-menu-content {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 80%;
+    max-width: 300px;
+    height: 100%;
+    background-color: white;
+    box-shadow: -2px 0 10px rgba(0, 0, 0, 0.1);
+    overflow-y: auto;
+}
+
+.mobile-menu-header {
+    background: linear-gradient(135deg, #4f46e5 0%, #10b981 100%);
+    color: white;
+    padding: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.mobile-menu-item {
+    padding: 1rem;
+    border-bottom: 1px solid #e5e7eb;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.mobile-menu-item:hover {
+    background-color: #f3f4f6;
+}
+
+.mobile-menu-item i {
+    margin-right: 0.5rem;
+    width: 20px;
+    text-align: center;
+}
+
+/* Responsive form improvements */
+@media (max-width: 768px) {
+    /* Login form */
+    #loginPage .bg-white {
+        margin: 1rem;
+        padding: 1.5rem;
+    }
+    
+    /* Modal forms */
+    .fixed.inset-0 .bg-white {
+        margin: 0.5rem;
+        padding: 1.5rem;
+    }
+    
+    /* Form spacing */
+    .space-y-4 > * + * {
+        margin-top: 1rem;
+    }
+    
+    /* Form labels */
+    .block.text-sm {
+        font-size: 0.875rem;
+    }
+    
+    /* Form inputs */
+    .w-full.px-3.py-2 {
+        padding: 0.75rem;
+        font-size: 16px;
+    }
+}
+
+/* Responsive table improvements */
+@media (max-width: 768px) {
+    .min-w-full {
+        min-width: 100%;
+    }
+    
+    .overflow-x-auto {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+    
+    /* Make table more mobile-friendly */
+    table {
+        font-size: 0.875rem;
+    }
+    
+    th, td {
+        padding: 0.5rem;
+    }
+}
+
+/* Responsive grid improvements */
+@media (max-width: 768px) {
+    .grid-cols-1.lg\:grid-cols-3 {
+        grid-template-columns: 1fr;
+    }
+    
+    .lg\:col-span-1,
+    .lg\:col-span-2 {
+        grid-column: span 1;
+    }
+}
+
+/* Profile picture responsive */
+@media (max-width: 768px) {
+    .profile-picture {
+        width: 100px;
+        height: 100px;
+    }
+    
+    .flex.flex-col.md\:flex-row {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .text-center.md\:text-left {
+        text-align: center;
+    }
+    
+    .flex.justify-center.md\:justify-start {
+        justify-content: center;
+    }
+}
+
+/* Responsive spacing utilities */
+@media (max-width: 768px) {
+    .px-6 {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+}

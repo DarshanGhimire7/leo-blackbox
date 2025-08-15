@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Member Profile - Leo Club Management</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="mobile-responsive.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f8fafc;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #4f46e5 0%, #10b981 100%);
+        }
+        
+        .card-shadow {
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        
+        .profile-picture {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid white;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+        
+        .contribution-card {
+            transition: transform 0.2s ease-in-out;
+        }
+        
+        .contribution-card:hover {
+            transform: translateY(-2px);
+        }
+        
+        .achievement-badge {
+            background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-gray-50">
+    <!-- Navigation -->
+    <nav class="gradient-bg text-white p-4">
+        <div class="container mx-auto flex justify-between items-center">
+            <div class="flex items-center space-x-3">
+                <img src="https://i.postimg.cc/Dw58hRfH/image.png" alt="Leo Club Logo" width="40" height="40" class="rounded-full">
+                <h1 class="text-xl font-bold">Member Profile</h1>
+            </div>
+            <div class="flex space-x-4">
+                <button onclick="goBack()" class="bg-white text-blue-600 px-4 py-2 rounded-lg font-medium hover:bg-blue-50 transition">
+                    <i class="fas fa-arrow-left mr-2"></i>Back to Members
+                </button>
+                <button onclick="editMember()" class="bg-yellow-500 text-white px-4 py-2 rounded-lg font-medium hover:bg-yellow-600 transition">
+                    <i class="fas fa-edit mr-2"></i>Edit Profile
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container mx-auto px-4 py-8">
+        <!-- Profile Header -->
+        <div class="bg-white rounded-xl p-6 mb-6 card-shadow">
+            <div class="flex flex-col md:flex-row items-center md:items-start space-y-4 md:space-y-0 md:space-x-6">
+                <div class="relative">
+                    <img id="profilePicture" src="https://via.placeholder.com/150" alt="Profile Picture" class="profile-picture">
+                    <button onclick="uploadProfilePicture()" class="absolute bottom-0 right-0 bg-blue-600 text-white p-2 rounded-full hover:bg-blue-700 transition">
+                        <i class="fas fa-camera"></i>
+                    </button>
+                </div>
+                
+                <div class="flex-1 text-center md:text-left">
+                    <h2 id="memberName" class="text-3xl font-bold text-gray-800 mb-2">Loading...</h2>
+                    <p id="memberRole" class="text-xl text-gray-600 mb-2">Role</p>
+                    <p id="memberClub" class="text-lg text-gray-500 mb-4">Club Name</p>
+                    
+                    <div class="flex flex-wrap justify-center md:justify-start gap-2 mb-4">
+                        <span id="membershipStatus" class="px-3 py-1 bg-green-100 text-green-800 rounded-full text-sm font-medium">Active</span>
+                        <span id="duesStatus" class="px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-sm font-medium">Dues Paid</span>
+                    </div>
+                    
+                    <div id="socialLinks" class="flex justify-center md:justify-start space-x-4">
+                        <!-- Social links will be populated here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Profile Details Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <!-- Personal Information -->
+            <div class="lg:col-span-1">
+                <div class="bg-white rounded-xl p-6 card-shadow">
+                    <h3 class="text-xl font-bold text-gray-800 mb-4 flex items-center">
+                        <i class="fas fa-user mr-2 text-blue-600"></i>Personal Information
+                    </h3>
+                    
+                    <div class="space-y-3">
+                        <div>
+                            <label class="text-sm font-medium text-gray-500">Email</label>
+                            <p id="memberEmail" class="text-gray-800">-</p>
+                        </div>
+                        
+                        <div>
+                            <label class="text-sm font-medium text-gray-500">Phone</label>
+                            <p id="memberPhone" class="text-gray-800">-</p>
+                        </div>
+                        
+                        <div>
+                            <label class="text-sm font-medium text-gray-500">Date of Birth</label>
+                            <p id="memberDOB" class="text-gray-800">-</p>
+                        </div>
+                        
+                        <div>
+                            <label class="text-sm font-medium text-gray-500">Join Date</label>
+                            <p id="memberJoinDate" class="text-gray-800">-</p>
+                        </div>
+                        
+                        <div>
+                            <label class="text-sm font-medium text-gray-500">Address</label>
+                            <p id="memberAddress" class="text-gray-800">-</p>
+                        </div>
+                        
+                        <div>
+                            <label class="text-sm font-medium text-gray-500">Emergency Contact</label>
+                            <p id="emergencyContact" class="text-gray-800">-</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Content Area -->
+            <div class="lg:col-span-2 space-y-6">
+                <!-- Bio Section -->
+                <div class="bg-white rounded-xl p-6 card-shadow">
+                    <h3 class="text-xl font-bold text-gray-800 mb-4 flex items-center">
+                        <i class="fas fa-info-circle mr-2 text-green-600"></i>About
+                    </h3>
+                    <p id="memberBio" class="text-gray-700 leading-relaxed">No bio available</p>
+                </div>
+
+                <!-- Contributions Section -->
+                <div class="bg-white rounded-xl p-6 card-shadow">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="text-xl font-bold text-gray-800 flex items-center">
+                            <i class="fas fa-trophy mr-2 text-yellow-600"></i>Past Contributions
+                        </h3>
+                        <button onclick="addContribution()" class="bg-blue-600 text-white px-3 py-1 rounded-lg text-sm hover:bg-blue-700 transition">
+                            <i class="fas fa-plus mr-1"></i>Add Contribution
+                        </button>
+                    </div>
+                    <div id="contributionsList" class="space-y-4">
+                        <!-- Contributions will be populated here -->
+                    </div>
+                </div>
+
+                <!-- Achievements Section -->
+                <div class="bg-white rounded-xl p-6 card-shadow">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="text-xl font-bold text-gray-800 flex items-center">
+                            <i class="fas fa-medal mr-2 text-purple-600"></i>Achievements
+                        </h3>
+                        <button onclick="addAchievement()" class="bg-purple-600 text-white px-3 py-1 rounded-lg text-sm hover:bg-purple-700 transition">
+                            <i class="fas fa-plus mr-1"></i>Add Achievement
+                        </button>
+                    </div>
+                    <div id="achievementsList" class="space-y-4">
+                        <!-- Achievements will be populated here -->
+                    </div>
+                </div>
+
+                <!-- Dues Information -->
+                <div class="bg-white rounded-xl p-6 card-shadow">
+                    <h3 class="text-xl font-bold text-gray-800 mb-4 flex items-center">
+                        <i class="fas fa-money-bill mr-2 text-green-600"></i>Dues Information
+                    </h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="text-sm font-medium text-gray-500">Dues Amount</label>
+                            <p id="duesAmount" class="text-2xl font-bold text-gray-800">Rs 0.00</p>
+                        </div>
+                        <div>
+                            <label class="text-sm font-medium text-gray-500">Payment Status</label>
+                            <p id="paymentStatus" class="text-lg font-medium">-</p>
+                        </div>
+                    </div>
+                    <div id="transactionsList" class="mt-4">
+                        <h4 class="font-medium text-gray-700 mb-2">Transaction History</h4>
+                        <div class="space-y-2" id="transactions">
+                            <!-- Transactions will be populated here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Upload Picture Modal -->
+    <div id="uploadModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center hidden z-50">
+        <div class="bg-white rounded-xl p-6 w-full max-w-md mx-4">
+            <h3 class="text-xl font-bold text-gray-800 mb-4">Upload Profile Picture</h3>
+            <form id="uploadForm" enctype="multipart/form-data">
+                <input type="file" id="pictureInput" accept="image/*" class="w-full mb-4">
+                <div class="flex justify-end space-x-2">
+                    <button type="button" onclick="closeUploadModal()" class="px-4 py-2 bg-gray-300 text-gray-700 rounded-lg hover:bg-gray-400 transition">Cancel</button>
+                    <button type="submit" class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition">Upload</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Contribution Modal -->
+    <div id="contributionModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center hidden z-50">
+        <div class="bg-white rounded-xl p-6 w-full max-w-md mx-4">
+            <h3 class="text-xl font-bold text-gray-800 mb-4">Add Contribution</h3>
+            <form id="contributionForm" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Title *</label>
+                    <input type="text" id="contributionTitle" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Description</label>
+                    <textarea id="contributionDescription" rows="3" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"></textarea>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Date *</label>
+                    <input type="date" id="contributionDate" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Category</label>
+                    <select id="contributionCategory" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                        <option value="Event">Event</option>
+                        <option value="Project">Project</option>
+                        <option value="Fundraising">Fundraising</option>
+                        <option value="Community Service">Community Service</option>
+                        <option value="Leadership">Leadership</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Impact</label>
+                    <textarea id="contributionImpact" rows="2" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"></textarea>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Recognition</label>
+                    <input type="text" id="contributionRecognition" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                </div>
+                <div class="flex justify-end space-x-2">
+                    <button type="button" onclick="closeContributionModal()" class="px-4 py-2 bg-gray-300 text-gray-700 rounded-lg hover:bg-gray-400 transition">Cancel</button>
+                    <button type="submit" class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition">Add</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Achievement Modal -->
+    <div id="achievementModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center hidden z-50">
+        <div class="bg-white rounded-xl p-6 w-full max-w-md mx-4">
+            <h3 class="text-xl font-bold text-gray-800 mb-4">Add Achievement</h3>
+            <form id="achievementForm" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Title *</label>
+                    <input type="text" id="achievementTitle" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Description</label>
+                    <textarea id="achievementDescription" rows="3" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500"></textarea>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Date *</label>
+                    <input type="date" id="achievementDate" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Issuer</label>
+                    <input type="text" id="achievementIssuer" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Certificate URL</label>
+                    <input type="url" id="achievementCertificateUrl" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500">
+                </div>
+                <div class="flex justify-end space-x-2">
+                    <button type="button" onclick="closeAchievementModal()" class="px-4 py-2 bg-gray-300 text-gray-700 rounded-lg hover:bg-gray-400 transition">Cancel</button>
+                    <button type="submit" class="px-4 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition">Add</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Global variables
+        const API_BASE_URL = 'https://leo-x8sw.onrender.com/api';
+        let memberId = null;
+        let memberData = null;
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            memberId = urlParams.get('id');
+            
+            if (!memberId) {
+                alert('No member ID provided');
+                goBack();
+                return;
+            }
+            
+            loadMemberProfile();
+        });
+
+        // Load member profile
+        async function loadMemberProfile() {
+            const token = sessionStorage.getItem('jwtToken');
+            if (!token) {
+                alert('Not authenticated');
+                window.location.href = 'index.html';
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/member-profiles/${memberId}`, {
+                    headers: { 'x-auth-token': token }
+                });
+
+                if (response.ok) {
+                    memberData = await response.json();
+                    displayMemberProfile(memberData);
+                } else {
+                    alert('Failed to load member profile');
+                    goBack();
+                }
+            } catch (error) {
+                console.error('Error loading member profile:', error);
+                alert('Network error');
+            }
+        }
+
+        // Display member profile
+        function displayMemberProfile(member) {
+            // Basic info
+            document.getElementById('memberName').textContent = member.name;
+            document.getElementById('memberRole').textContent = member.role;
+            document.getElementById('memberClub').textContent = member.clubId?.name || 'Club';
+            document.getElementById('memberEmail').textContent = member.email || '-';
+            document.getElementById('memberPhone').textContent = member.phone || '-';
+            
+            // Profile picture
+            if (member.profilePicture) {
+                document.getElementById('profilePicture').src = member.profilePicture;
+            }
+            
+            // Bio
+            document.getElementById('memberBio').textContent = member.bio || 'No bio available';
+            
+            // Dates
+            document.getElementById('memberJoinDate').textContent = 
+                member.joinDate ? new Date(member.joinDate).toLocaleDateString() : '-';
+            document.getElementById('memberDOB').textContent = 
+                member.dateOfBirth ? new Date(member.dateOfBirth).toLocaleDateString() : '-';
+            
+            // Address
+            const address = member.address || {};
+            const addressText = address.street || address.city || address.state 
+                ? `${address.street || ''} ${address.city || ''} ${address.state || ''}`.trim() 
+                : '-';
+            document.getElementById('memberAddress').textContent = addressText;
+            
+            // Emergency contact
+            const emergency = member.emergencyContact || {};
+            const emergencyText = emergency.name 
+                ? `${emergency.name} (${emergency.phone || ''})` 
+                : '-';
+            document.getElementById('emergencyContact').textContent = emergencyText;
+            
+            // Dues
+            document.getElementById('duesAmount').textContent = `Rs ${member.duesAmount?.toFixed(2) || '0.00'}`;
+            document.getElementById('paymentStatus').textContent = member.duesPaid ? 'Paid' : 'Unpaid';
+            document.getElementById('paymentStatus').className = member.duesPaid 
+                ? 'text-lg font-medium text-green-600' 
+                : 'text-lg font-medium text-red-600';
+            
+            // Status badges
+            document.getElementById('membershipStatus').textContent = member.membershipStatus || 'Active';
+            document.getElementById('duesStatus').textContent = member.duesPaid ? 'Dues Paid' : 'Dues Pending';
+            
+            // Social links
+            displaySocialLinks(member.socialLinks || {});
+            
+            // Contributions
+            displayContributions(member.pastContributions || []);
+            
+            // Achievements
+            displayAchievements(member.achievements || []);
+            
+            // Transactions
+            displayTransactions(member.transactions || []);
+        }
+
+        // Display social links
+        function displaySocialLinks(socialLinks) {
+            const container = document.getElementById('socialLinks');
+            container.innerHTML = '';
+            
+            const links = [
+                { key: 'facebook', icon: 'fab fa-facebook', color: 'text-blue-600' },
+                { key: 'linkedin', icon: 'fab fa-linkedin', color: 'text-blue-700' },
+                { key: 'twitter', icon: 'fab fa-twitter', color: 'text-blue-400' },
+                { key: 'instagram', icon: 'fab fa-instagram', color: 'text-pink-600' }
+            ];
+            
+            links.forEach(link => {
+                if (socialLinks[link.key]) {
+                    const a = document.createElement('a');
+                    a.href = socialLinks[link.key];
+                    a.target = '_blank';
+                    a.className = `${link.color} hover:opacity-75`;
+                    a.innerHTML = `<i class="${link.icon} text-xl"></i>`;
+                    container.appendChild(a);
+                }
+            });
+        }
+
+        // Display contributions
+        function displayContributions(contributions) {
+            const container = document.getElementById('contributionsList');
+            container.innerHTML = '';
+            
+            if (contributions.length === 0) {
+                container.innerHTML = '<p class="text-gray-500">No contributions recorded yet.</p>';
+                return;
+            }
+            
+            contributions.forEach(contribution => {
+                const div = document.createElement('div');
+                div.className = 'contribution-card bg-gray-50 p-4 rounded-lg';
+                div.innerHTML = `
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h4 class="font-semibold text-gray-800">${contribution.title}</h4>
+                            <p class="text-sm text-gray-600 mt-1">${contribution.description || ''}</p>
+                            <p class="text-xs text-gray-500 mt-2">${new Date(contribution.date).toLocaleDateString()} • ${contribution.category}</p>
+                        </div>
+                        <button onclick="removeContribution('${contribution._id}')" class="text-red-500 hover:text-red-700">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                    ${contribution.impact ? `<p class="text-sm text-gray-600 mt-2"><strong>Impact:</strong> ${contribution.impact}</p>` : ''}
+                    ${contribution.recognition ? `<p class="text-sm text-gray-600 mt-1"><strong>Recognition:</strong> ${contribution.recognition}</p>` : ''}
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        // Display achievements
+        function displayAchievements(achievements) {
+            const container = document.getElementById('achievementsList');
+            container.innerHTML = '';
+            
+            if (achievements.length === 0) {
+                container.innerHTML = '<p class="text-gray-500">No achievements recorded yet.</p>';
+                return;
+            }
+            
+            achievements.forEach(achievement => {
+                const div = document.createElement('div');
+                div.className = 'contribution-card bg-purple-50 p-4 rounded-lg';
+                div.innerHTML = `
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h4 class="font-semibold text-gray-800">${achievement.title}</h4>
+                            <p class="text-sm text-gray-600 mt-1">${achievement.description || ''}</p>
+                            <p class="text-xs text-gray-500 mt-2">${new Date(achievement.date).toLocaleDateString()}${achievement.issuer ? ` • ${achievement.issuer}` : ''}</p>
+                        </div>
+                        <button onclick="removeAchievement('${achievement._id}')" class="text-red-500 hover:text-red-700">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                    ${achievement.certificateUrl ? `<a href="${achievement.certificateUrl}" target="_blank" class="text-blue-600 hover:underline text-sm mt-2 inline-block">View Certificate</a>` : ''}
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        // Display transactions
+        function displayTransactions(transactions) {
+            const container = document.getElementById('transactions');
+            container.innerHTML = '';
+            
+            if (transactions.length === 0) {
+                container.innerHTML = '<p class="text-gray-500">No transactions recorded.</p>';
+                return;
+            }
+            
+            transactions.forEach(transaction => {
+                const div = document.createElement('div');
+                div.className = 'flex justify-between items-center py-2 border-b border-gray-200 last:border-b-0';
+                div.innerHTML = `
+                    <div>
+                        <p class="font-medium text-gray-800">${transaction.type}</p>
+                        <p class="text-sm text-gray-500">${new Date(transaction.date).toLocaleDateString()}</p>
+                    </div>
+                    <p class="font-semibold ${transaction.amount >= 0 ? 'text-green-600' : 'text-red-600'}">
+                        Rs ${transaction.amount.toFixed(2)}
+                    </p>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        // Navigation functions
+        function goBack() {
+            window.location.href = 'index.html';
+        }
+
+        function editMember() {
+            window.location.href = `index.html?editMemberId=${memberId}`;
+        }
+
+        // Modal functions
+        function uploadProfilePicture() {
+            document.getElementById('uploadModal').classList.remove('hidden');
+        }
+
+        function closeUploadModal() {
+            document.getElementById('uploadModal').classList.add('hidden');
+            document.getElementById('uploadForm').reset();
+        }
+
+        function addContribution() {
+            document.getElementById('contributionModal').classList.remove('hidden');
+        }
+
+        function closeContributionModal() {
+            document.getElementById('contributionModal').classList.remove('hidden');
+            document.getElementById('contributionForm').reset();
+        }
+
+        function addAchievement() {
+            document.getElementById('achievementModal').classList.remove('hidden');
+        }
+
+        function closeAchievementModal() {
+            document.getElementById('achievementModal').classList.remove('hidden');
+            document.getElementById('achievementForm').reset();
+        }
+
+        // Form submissions
+        document.getElementById('uploadForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const fileInput = document.getElementById('pictureInput');
+            if (!fileInput.files[0]) {
+                alert('Please select an image');
+                return;
+            }
+
+            const formData = new FormData();
+            formData.append('profilePicture', fileInput.files[0]);
+
+            const token = sessionStorage.getItem('jwtToken');
+            try {
+                const response = await fetch(`${API_BASE_URL}/member-profiles/${memberId}/upload-picture`, {
+                    method: 'POST',
+                    headers: { 'x-auth-token': token },
+                    body: formData
+                });
+
+                if (response.ok) {
+                    alert('Profile picture uploaded successfully');
+                    closeUploadModal();
+                    loadMemberProfile();
+                } else {
+                    alert('Failed to upload picture');
+                }
+            } catch (error) {
+                console.error('Error uploading picture:', error);
+                alert('Network error');
+            }
+        });
+
+        document.getElementById('contributionForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const token = sessionStorage.getItem('jwtToken');
+            const contributionData = {
+                title: document.getElementById('contributionTitle').value,
+                description: document.getElementById('contributionDescription').value,
+                date: document.getElementById('contributionDate').value,
+                category: document.getElementById('contributionCategory').value,
+                impact: document.getElementById('contributionImpact').value,
+                recognition: document.getElementById('contributionRecognition').value
+            };
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/members`, {
+                    method: 'POST',
+                    headers: {
+                    'Content-Type': 'application/json',
+                    'x-auth-token': token
+            },
+                body: JSON.stringify(newMemberData)
+        });
+
+
+                if (response.ok) {
+                    alert('Contribution added successfully');
+                    closeContributionModal();
+                    loadMemberProfile();
+                } else {
+                    alert('Failed to add contribution');
+                }
+            } catch (error) {
+                console.error('Error adding contribution:', error);
+                alert('Network error');
+            }
+        });
+
+        document.getElementById('achievementForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const token = sessionStorage.getItem('jwtToken');
+            const achievementData = {
+                title: document.getElementById('achievementTitle').value,
+                description: document.getElementById('achievementDescription').value,
+                date: document.getElementById('achievementDate').value,
+                issuer: document.getElementById('achievementIssuer').value,
+                certificateUrl: document.getElementById('achievementCertificateUrl').value
+            };
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/member-profiles/${memberId}/achievements`, {
+                    method: 'POST',
+                    headers: { 
+                        'Content-Type': 'application/json',
+                        'x-auth-token': token 
+                    },
+                    body: JSON.stringify(achievementData)
+                });
+
+                if (response.ok) {
+                    alert('Achievement added successfully');
+                    closeAchievementModal();
+                    loadMemberProfile();
+                } else {
+                    alert('Failed to add achievement');
+                }
+            } catch (error) {
+                console.error('Error adding achievement:', error);
+                alert('Network error');
+            }
+        });
+
+        // Remove functions
+        async function removeContribution(contributionId) {
+            if (!confirm('Are you sure you want to remove this contribution?')) return;
+            
+            const token = sessionStorage.getItem('jwtToken');
+            try {
+                const response = await fetch(`${API_BASE_URL}/member-profiles/${memberId}/contributions/${contributionId}`, {
+                    method: 'DELETE',
+                    headers: { 'x-auth-token': token }
+                });
+
+                if (response.ok) {
+                    loadMemberProfile();
+                } else {
+                    alert('Failed to remove contribution');
+                }
+            } catch (error) {
+                console.error('Error removing contribution:', error);
+                alert('Network error');
+            }
+        }
+
+        async function removeAchievement(achievementId) {
+            if (!confirm('Are you sure you want to remove this achievement?')) return;
+            
+            const token = sessionStorage.getItem('jwtToken');
+            try {
+                const response = await fetch(`${API_BASE_URL}/member-profiles/${memberId}/achievements/${achievementId}`, {
+                    method: 'DELETE',
+                    headers: { 'x-auth-token': token }
+                });
+
+                if (response.ok) {
+                    loadMemberProfile();
+                } else {
+                    alert('Failed to remove achievement');
+                }
+            } catch (error) {
+                console.error('Error removing achievement:', error);
+                alert('Network error');
+            }
+        }
+    </script>
+</body>
+</html>
